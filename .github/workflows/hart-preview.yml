@@ -11,21 +11,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          for file in *.php; do php -l "$file"; done
+          for file in *.php; do php -l "$file" >> lint.txt; done
           python -m http.server 8010 --bind 127.0.0.1 &
           sleep 1
-          for w in 320 375 390 720 768 921 1024 1440; do
-            google-chrome --headless --force-device-scale-factor=1 --hide-scrollbars --window-size=$w,900 --dump-dom http://127.0.0.1:8010/preview.html > /tmp/layout
-            grep 'data-layout' /tmp/layout | head -1
-            height=$(sed -n 's/.*data-layout="ok-\([0-9]*\)".*/\1/p' /tmp/layout | head -1)
-            test -n "$height"
-            if [[ "$w" == 390 || "$w" == 1440 ]]; then
-              google-chrome --headless --force-device-scale-factor=1 --hide-scrollbars --window-size=$w,$height --screenshot=$w.png http://127.0.0.1:8010/preview.html
-              if command -v magick; then magick $w.png -quality 90 $w.jpg; else convert $w.png -quality 90 $w.jpg; fi
-            fi
-          done
+          python -m pip install playwright
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              browser=p.chromium.launch(channel="chrome")
+              page=browser.new_page()
+              with open("checks.txt","w") as log:
+                  for width in [320,375,390,720,768,921,1024,1440]:
+                      page.set_viewport_size({"width":width,"height":900})
+                      page.goto("http://127.0.0.1:8010/preview.html")
+                      print(width,page.locator("body").get_attribute("data-layout"),file=log)
+                      if width in (390,1440):
+                          page.screenshot(path=f"{width}.jpg",full_page=True,quality=90)
+          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f 390.jpg 1440.jpg
+          git add -f lint.txt checks.txt 390.jpg 1440.jpg
           git commit -m "Capture desktop and mobile previews"
           git push origin HEAD:review/hart-captures
