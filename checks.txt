@@ -1,0 +1,9 @@
+No syntax errors detected in page-booking-request.php
+320 passed
+375 passed
+390 passed
+719 passed
+720 passed
+768 passed
+1024 passed
+1440 passed
