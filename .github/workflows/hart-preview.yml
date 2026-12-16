@@ -1,0 +1,31 @@
+name: Hart preview
+on:
+  push:
+    branches: [review/hart-captures]
+    paths: ['.github/workflows/hart-preview.yml']
+permissions:
+  contents: write
+jobs:
+  screenshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for file in *.php; do php -l "$file"; done
+          python -m http.server 8010 --bind 127.0.0.1 &
+          sleep 1
+          for w in 320 375 390 720 768 921 1024 1440; do
+            google-chrome --headless --hide-scrollbars --window-size=$w,900 --dump-dom http://127.0.0.1:8010/preview.html > /tmp/layout
+            grep 'data-layout' /tmp/layout | head -1
+            height=$(sed -n 's/.*data-layout="ok-\([0-9]*\)".*/\1/p' /tmp/layout | head -1)
+            test -n "$height"
+            if [[ "$w" == 390 || "$w" == 1440 ]]; then
+              google-chrome --headless --hide-scrollbars --window-size=$w,$height --screenshot=$w.png http://127.0.0.1:8010/preview.html
+              convert $w.png -quality 90 $w.jpg
+            fi
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f 390.jpg 1440.jpg
+          git commit -m "Capture desktop and mobile previews"
+          git push origin HEAD:review/hart-captures
