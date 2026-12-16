@@ -12,6 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           php -l page-booking-request.php > checks.txt
+          sed -i '/^function esc_attr/i function esc_html($s){return htmlspecialchars($s);}' fixture.php
           php fixture.php > preview.html
           python -m pip install playwright
           python -m http.server 8010 --bind 127.0.0.1 &
