@@ -4,7 +4,7 @@ Theme URI: https://evangeliststevehart.com
 Author: Daniel Hart
 Author URI: https://danielhart.co/
 Description: A WordPress theme by DanielHart.co :D
-Version: 2.0
+Version: 2.1
 */
 
 
@@ -113,4 +113,58 @@ figcaption { text-align: center; color: #5b312b; font: italic 1.16rem/1.4 var(--
   .intro figure { width: min(74%, 300px); padding: 8px; }
   figcaption { font-size: 1rem; padding-top: 8px; }
   .verse, .entry { padding-block: 34px; }
+}
+
+/* Booking Request page */
+.booking { background: var(--paper); padding-bottom: clamp(2rem, 6vw, 5rem); }
+.booking-header { text-align: center; padding: 3rem 0 5rem; }
+.booking-header h1 { margin: 0; font: 400 clamp(2.5rem, 5vw, 4rem)/1.1 var(--serif); letter-spacing: -.03em; }
+.booking-header p { margin: .85rem auto 0; text-wrap: balance; }
+.booking-header a { color: var(--gold); white-space: nowrap; font-weight: bold; }
+.booking-body {
+  position: relative;
+  max-width: 850px;
+  margin-top: -2.5rem;
+  padding: clamp(1.15rem, 4vw, 3.5rem);
+  background: white;
+  border-top: 4px solid var(--gold);
+  border-radius: 6px;
+  box-shadow: 0 8px 30px #47151b12;
+}
+.booking-body img { max-width: 100%; height: auto; }
+.booking-note { margin: 0 0 1.5rem; font-size: .95rem; color: #594b46; }
+.booking .required { color: var(--deep-red); font-weight: bold; }
+.booking-form fieldset { min-width: 0; margin: 0 0 2rem; padding: 0; border: 0; }
+.booking-form legend {
+  width: 100%;
+  padding: 0 0 .6rem;
+  border-bottom: 1px solid #e6d9c8;
+  color: var(--deep-red);
+  font: bold clamp(1.45rem, 3vw, 1.9rem)/1.2 var(--serif);
+}
+.booking-fields { display: grid; gap: 1.15rem 1.5rem; padding-top: 1.25rem; grid-template-columns: minmax(0, 1fr); }
+.booking-form label { display: block; margin-bottom: .4rem; font: bold 1rem/1.4 Arial, sans-serif; }
+.booking-form :is(input:not([type="hidden"]), select, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: .75rem;
+  border: 1px solid #998881;
+  border-radius: 5px;
+  background: #fffefa;
+  color: inherit;
+  font: 1rem/1.4 Arial, sans-serif;
+}
+.booking-form textarea { resize: vertical; }
+.booking-form input::placeholder { color: #72665f; }
+.booking-form :is(input, select, textarea):focus {
+  border-color: var(--deep-red);
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+}
+.booking-form .button { width: 100%; min-height: 54px; }
+@media (min-width: 720px) {
+  .booking-form fieldset:not(:last-of-type) .booking-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .booking-wide { grid-column: 1 / -1; }
+  .booking-form .button { width: auto; }
 }
