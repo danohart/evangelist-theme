@@ -15,13 +15,13 @@ jobs:
           python -m http.server 8010 --bind 127.0.0.1 &
           sleep 1
           for w in 320 375 390 720 768 921 1024 1440; do
-            google-chrome --headless --hide-scrollbars --window-size=$w,900 --dump-dom http://127.0.0.1:8010/preview.html > /tmp/layout
+            google-chrome --headless --force-device-scale-factor=1 --hide-scrollbars --window-size=$w,900 --dump-dom http://127.0.0.1:8010/preview.html > /tmp/layout
             grep 'data-layout' /tmp/layout | head -1
             height=$(sed -n 's/.*data-layout="ok-\([0-9]*\)".*/\1/p' /tmp/layout | head -1)
             test -n "$height"
             if [[ "$w" == 390 || "$w" == 1440 ]]; then
-              google-chrome --headless --hide-scrollbars --window-size=$w,$height --screenshot=$w.png http://127.0.0.1:8010/preview.html
-              convert $w.png -quality 90 $w.jpg
+              google-chrome --headless --force-device-scale-factor=1 --hide-scrollbars --window-size=$w,$height --screenshot=$w.png http://127.0.0.1:8010/preview.html
+              if command -v magick; then magick $w.png -quality 90 $w.jpg; else convert $w.png -quality 90 $w.jpg; fi
             fi
           done
           git config user.name "github-actions[bot]"
