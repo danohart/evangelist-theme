@@ -12,6 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           for file in *.php; do php -l "$file" >> lint.txt; done
+          sed -i 's/charset=""/charset="utf-8"/' preview.html
           python -m http.server 8010 --bind 127.0.0.1 &
           sleep 1
           python -m pip install playwright
@@ -30,6 +31,6 @@ jobs:
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f lint.txt checks.txt 390.jpg 1440.jpg
+          git add -f preview.html lint.txt checks.txt 390.jpg 1440.jpg
           git commit -m "Capture desktop and mobile previews"
           git push origin HEAD:review/hart-captures
