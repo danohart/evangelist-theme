@@ -1,33 +1,38 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">  
-<html xmlns="http://www.w3.org/1999/xhtml" <?php language_attributes() ?>>  
-
-<head profile="http://gmpg.org/xfn/11">  
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"> 
-<link rel="icon" href="<?php bloginfo('template_url');?>/favicon.ico" type="image/x-icon" />
-
-<title><?php bloginfo('name'); ?><?php wp_title(); ?></title>
-
-<meta http-equiv="Content-Type" content="<?php bloginfo('html_type'); ?>; charset=<?php bloginfo('charset'); ?>" /> 
-
-<link href='http://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800' rel='stylesheet' type='text/css'>
-
-<link rel="stylesheet" href="<?php bloginfo('stylesheet_url'); ?>" type="text/css" media="screen,projection" />
-<link rel="stylesheet" href="<?php bloginfo('template_url'); ?>/css/font-awesome.min.css"/>
-
-<meta property="og:title" content="<?php wp_title(); ?>" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="<?php wp_title(); ?>" />
-<meta property="fb:admins" content="595996194" />
-<meta property="og:image" content="<?php bloginfo(template_url); ?>/images/logo.png" />
-<meta property="og:url" content="<?php the_permalink(); ?>" />
-
-<script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
-
+<!doctype html>
+<html <?php language_attributes(); ?>>
+<head>
+<meta charset="<?php bloginfo( 'charset' ); ?>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="<?php echo esc_url( get_theme_file_uri( 'favicon.ico' ) ); ?>">
+<meta property="og:title" content="<?php echo esc_attr( wp_get_document_title() ); ?>">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="<?php bloginfo( 'name' ); ?>">
+<meta property="og:image" content="<?php echo esc_url( hart_portrait_url() ); ?>">
+<?php if ( is_singular() ) : ?>
+<meta property="og:url" content="<?php the_permalink(); ?>">
+<?php endif; ?>
 <?php wp_head(); ?>
-
 </head>
-
-<?php echo '<body class="'.join(' ', get_body_class()).'">'.PHP_EOL; ?>
-  
-<div id="wrap">
-<header>Evangelist Steve Hart<br/><p>“And that repentance and remission of sins should be preached in his name among all nations, beginning at Jer<font color="#c0392b">U</font><font color="#2980b9">S</font><font color="#ecf0f1">A</font>lem.” – Luke 24:47</p></header>
+<body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="mast">
+  <div class="shell bar">
+    <a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+      <svg width="52" height="50" viewBox="0 0 52 50" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M26 3v24M18 11h16" stroke-width="3"/>
+        <path d="M26 35Q17 26 6 26V15q9 0 15 6M26 35q9-9 20-9V15q-9 0-15 6M2 20v11q12 0 24 9 12-9 24-9V20M2 36q13 1 24 9 11-8 24-9"/>
+      </svg>
+      <span><small>Evangelist</small>Steve Hart</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <?php wp_nav_menu( array(
+        'theme_location' => 'main-menu',
+        'container' => false,
+        'fallback_cb' => 'wp_page_menu',
+        'show_home' => true,
+      ) ); ?>
+    </nav>
+    <a class="button invite" href="<?php echo esc_url( hart_invite_url() ); ?>">Invite to Speak</a>
+  </div>
+</header>
