@@ -7,3 +7,12 @@ No syntax errors detected in index.php
 No syntax errors detected in page.php
 No syntax errors detected in sidebar.php
 No syntax errors detected in single.php
+No syntax errors detected in 404.php
+No syntax errors detected in comments.php
+No syntax errors detected in footer.php
+No syntax errors detected in functions.php
+No syntax errors detected in header.php
+No syntax errors detected in index.php
+No syntax errors detected in page.php
+No syntax errors detected in sidebar.php
+No syntax errors detected in single.php
